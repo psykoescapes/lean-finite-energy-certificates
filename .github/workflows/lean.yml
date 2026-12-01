@@ -1,0 +1,32 @@
+
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean binary
+        run: |
+          bash scripts/install-lean-linux.sh "$RUNNER_TEMP/pinned-lean"
+          echo "$RUNNER_TEMP/pinned-lean/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and Mathlib objects
+        run: >
+          lake exe cache get Mathlib.Algebra.Module.Submodule.Union
+          Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Real.Basic
+      - name: Build library and check examples, statement types, and axioms
+        run: |
+          lake build PinnedStress
+          python3 scripts/check_proofs.py
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain

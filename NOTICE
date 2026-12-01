@@ -1,0 +1,6 @@
+Finite energy certificates in Lean 4
+Copyright 2026 Vasily Psykovsky
+
+OpenAI Codex assisted with the mathematical formulation, Lean proof, examples,
+and verification. Mathlib is a separate Apache-2.0 dependency. Its library
+results are imported, and its source is not redistributed in this repository.

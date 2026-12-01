@@ -1,0 +1,42 @@
+
+version: "v0.4"
+project:
+  name: "Finite energy certificates in Lean 4"
+  description: "A finite detecting-vector lemma and an equivalence between pointwise and uniform nonnegative energy certificates."
+  authors: ["Vasily Psykovsky"]
+  license: "Apache-2.0"
+sources:
+  - title: "Finite energy certificate equivalence"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Combines finite proper-submodule avoidance with finite-sum nonnegativity. No historical priority claim."
+  - title: "Stress, rigidity and rhombic reductions for an Erdos minimum-diameter problem"
+    authors: ["Archit Das"]
+    id: "https://doi.org/10.5281/zenodo.22768362"
+    type: "article"
+    location: "Lemma 3.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - name: "Mathlib finite proper-submodule avoidance"
+    id: "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Module/Submodule/Union.lean"
+status:
+  scope: "Both standalone algebraic lemmas proved. Geometry and variational input are outside this code."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PinnedStress.pointwise_energy_iff_uniform_zero_support"
+      file: "PinnedStress.lean"
+      sorry_count: 0
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "AI-assisted mathematical analysis, Lean source drafting and local kernel auditing."
+  notes: "A bounded session reusing pinned local Lean and Mathlib; no additional services purchased."
+review:
+  status: "agent-reviewed"
+  notes: "Lean 4.33.1 and pinned Mathlib checked the two proofs and examples. External mathematical review is pending."
+fidelity:
+  divergences: "The Lean domain is an abstract vector space. It verifies the support argument, with pointwise admissibility as input."
